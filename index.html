@@ -12,33 +12,64 @@
 {"@context":"https://schema.org","@type":"GroceryStore","name":"HOLA! Supercenter","legalName":"HOLA SUPERCENTER, C.A.","taxID":"J-41047330-4","url":"https://holasupercenter.com/","logo":"https://holasupercenter.com/logo.png","telephone":"+58 412-8411254","openingHours":"Mo-Su 07:00-23:00","address":{"@type":"PostalAddress","streetAddress":"Av. Cancamure, Edif. Farmahogar, Piso B, Local 01, Urb. Parcelamiento Las Marías","addressLocality":"Cumaná","addressRegion":"Sucre","postalCode":"6101","addressCountry":"VE"},"sameAs":["https://facebook.com/hola.supercenter1","https://instagram.com/hola.supercenter"]}
 </script>
 <style>
-:root{--fucsia:#A9177B;--texto:#1d1d1f;--suave:#5a5a60}
+:root{
+  --fucsia:#A9177B;--fucsia-oscuro:#8A1264;--fucsia-tinte:#FBF1F7;
+  --texto:#1d1d1f;--suave:#5a5a60;--linea:#e5e5ea;
+  /* motion tokens (transitions.dev scale) */
+  --duration-quick:150ms;--duration-fast:250ms;--ease-smooth-out:cubic-bezier(0.22,1,0.36,1);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--fucsia);color:#fff}
 .franja{height:8px;background:linear-gradient(90deg,#A9177B 0 20%,#F60002 20% 40%,#FF6600 40% 60%,#6DCB00 60% 80%,#009FE1 80%)}
 main{max-width:640px;margin:0 auto;padding:40px 24px 56px;text-align:center}
-.logo{width:min(320px,80%);height:auto}
-h1{font-size:1.5rem;margin:24px 0 4px}
-.lema{color:var(--suave);margin:0 0 32px}
-.boton{display:inline-block;background:var(--fucsia);color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:999px}
-.boton:focus-visible{outline:3px solid #009FE1;outline-offset:3px}
-dl{margin:40px 0 0;text-align:left;display:grid;gap:18px}
+.logo{display:block;margin:0 auto;width:min(320px,80%);height:auto}
+h1{font-size:1.5rem;line-height:1.25;margin:28px 0 8px;text-wrap:balance}
+.lema{color:var(--suave);margin:0 0 28px;font-variant-numeric:tabular-nums}
+.lema strong{color:var(--texto)}
+.acciones{display:grid;gap:12px;max-width:360px;margin:0 auto}
+.secundarias{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--fucsia);
+  transition:background-color var(--duration-quick) var(--ease-smooth-out),border-color var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.boton svg{flex:none;width:20px;height:20px}
+.boton-principal{background:var(--fucsia);color:#fff;min-height:56px;font-size:1.0625rem}
+.boton-principal:hover{background:var(--fucsia-oscuro);border-color:var(--fucsia-oscuro)}
+.boton-secundario{background:#fff;color:var(--fucsia)}
+.boton-secundario:hover{background:var(--fucsia-tinte)}
+.boton:active{transform:scale(.97)}
+a{color:var(--fucsia);text-underline-offset:.2em;text-decoration-thickness:1px}
+dd a{transition:color var(--duration-quick) var(--ease-smooth-out)}
+dd a:hover{color:var(--fucsia-oscuro)}
+:focus-visible{outline:3px solid var(--texto);outline-offset:3px;border-radius:4px}
+.boton:focus-visible{border-radius:999px}
+dl{margin:40px 0 0;padding-top:32px;text-align:left;display:grid;gap:20px;border-top:1px solid var(--linea)}
 dt{font-weight:600}
 dd{margin:2px 0 0;color:var(--suave)}
-a{color:var(--fucsia)}
-footer{border-top:1px solid #e5e5ea;padding:20px 24px;text-align:center;font-size:.875rem;color:var(--suave)}
+.tel{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{border-top:1px solid var(--linea);padding:20px 24px;text-align:center;font-size:.875rem;color:var(--suave)}
+@media (prefers-reduced-motion:reduce){
+  .boton,dd a{transition:none}
+  .boton:active{transform:none}
+}
 </style>
 </head>
 <body>
-<div class="franja"></div>
+<div class="franja" aria-hidden="true"></div>
 <main>
-<img class="logo" src="logo.png" width="640" height="256" alt="HOLA! Supercenter">
+<img class="logo" src="logo.png" width="640" height="256" alt="HOLA! Supercenter" fetchpriority="high">
 <h1>Supermercado, gourmet y farmacia en Cumaná</h1>
-<p class="lema">Abierto todos los días, de 7:00 a 23:00.</p>
-<a class="boton" href="https://wa.me/584128411254">Escríbenos por WhatsApp</a>
+<p class="lema">Abierto todos los días, <strong>de 7:00 a 23:00</strong>.</p>
+<div class="acciones">
+<a class="boton boton-principal" href="https://wa.me/584128411254"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Escríbenos por WhatsApp</a>
+<div class="secundarias">
+<a class="boton boton-secundario" href="tel:+584128411254"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+<a class="boton boton-secundario" href="https://maps.app.goo.gl/iLHKmk1K4MHTpEYo8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Ver mapa</a>
+</div>
+</div>
 <dl>
 <div><dt>Dirección</dt><dd>Av. Cancamure, Edif. Farmahogar, Piso B, Local 01, Urb. Parcelamiento Las Marías, Cumaná 6101, estado Sucre, Venezuela. <a href="https://maps.app.goo.gl/iLHKmk1K4MHTpEYo8">Ver en el mapa</a></dd></div>
-<div><dt>Teléfono y WhatsApp</dt><dd><a href="tel:+584128411254">+58 412-8411254</a></dd></div>
+<div><dt>Teléfono y WhatsApp</dt><dd><a class="tel" href="tel:+584128411254">+58 412-8411254</a></dd></div>
 <div><dt>Redes</dt><dd><a href="https://instagram.com/hola.supercenter">Instagram</a> · <a href="https://facebook.com/hola.supercenter1">Facebook</a></dd></div>
 </dl>
 </main>
